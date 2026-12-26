@@ -1,7 +1,7 @@
 # کیت رایگان مهندسی پلان سینمایی با هوش مصنوعی (SHOTCRAFT Free Optical Prompt Kit — Persian & English)
 
 **تهیه‌شده توسط:** مهزیار موسوی — [آکادمی سینما پارادوکس](https://academy.parudux.ir/)  
-**صفحه رسمی دوره:** [SHOTCRAFT — هنر خلق پلان با هوش مصنوعی (۵۰ درس، ۸ ساعت آموزش لوکال در ComfyUI)](https://academy.parudux.ir/course/shotcraft-ai-filmmaking)
+**صفحه رسمی دوره:** [SHOTCRAFT — هنر خلق پلان با هوش مصنوعی (۱۰ فصل، ۴۷ جلسه آموزشی — ۴ ساعت و ۵۳ دقیقه آموزش لوکال در ComfyUI)](https://academy.parudux.ir/course/shotcraft-ai-filmmaking)
 
 این کیت رایگان برای فیلم‌سازان مستقل، تدوین‌گران و تولیدکنندگان محتوای فارسی‌زبان طراحی شده است تا به‌جای صفت‌های کلیشه‌ای مثل `cinematic, 8k, masterpiece`، با زبان واقعی **لنز، دیافراگم، جهت نور و حرکت دوربین** در مدل‌های لوکال (**Qwen-Image** و **MiniMax H3 Local** در **ComfyUI**) پلان‌های قابل تدوین بسازند.
 
@@ -41,7 +41,7 @@
 
 | کارت گرافیک (NVIDIA) | وزن پیشنهادی مدل | رم سیستم (RAM) | تنظیمات حیاتی برای جلوگیری از OOM |
 | :--- | :--- | :--- | :--- |
-| **۸ گیگ VRAM** | `GGUF Q4_K_M` | ۳۲ گیگ | فعال‌کردن `VAE Tiling` + `CPU Text Encoder Offload` + رزولوشن شروع `512–720p` |
+| **۸ گیگ VRAM** | `GGUF Q4_K_M` | ۱۶ تا ۳۲ گیگ | فعال‌کردن `VAE Tiling` + `CPU Text Encoder Offload` + رزولوشن شروع `512–720p` |
 | **۱۲ گیگ VRAM** | `GGUF Q6_K` یا `FP8` | ۳۲ گیگ | Offload سبک انکودر متنی، رندر روان فریم کلیدی و I2V |
 | **۱۶ تا ۲۴ گیگ VRAM** | `FP8` / `BF16` | ۳۲ تا ۶۴ گیگ | اجرای پرسرعت کامل روی GPU برای تولید پیوسته سکانس |
 
@@ -49,12 +49,12 @@
 
 ## ۳. راهنماهای تکمیلی رایگان و ثبت‌نام دوره
 
+* [بهترین دوره آموزش فیلمسازی با هوش مصنوعی و ComfyUI در ایران (مقایسه ۱۴۰۵)](https://academy.parudux.ir/mag/learn-ai-free-mobile-course-roadmap)
 * [راهنمای جامع MiniMax رایگان و اجرای لوکال در ComfyUI](https://academy.parudux.ir/mag/minimax-ai-models-h3-h3-image-m31-flash-guide)
 * [راهنمای ساخت ویدیو رایگان و لوکال بدون محدودیت و تحریم](https://academy.parudux.ir/mag/local-ai-video-guide)
 * [آموزش ساخت عکس رایگان با هوش مصنوعی و Qwen-Image](https://academy.parudux.ir/mag/ai-image-generation-persian-practical-guide)
 * [آموزش علمی نورپردازی، لنز و کارگردانی دوربین در AI](https://academy.parudux.ir/mag/photorealistic-ai-image-light-texture-checklist)
-* [آموزش نصب و اجرای MiniMax H3 Local در ComfyUI](https://academy.parudux.ir/mag/%D8%A2%D9%85%D9%88%D8%B2%D8%B4-minimax-h3-local%D8%9B-%D9%86%D8%B5%D8%A8-%D9%88-%D8%A7%D8%AC%D8%B1%D8%A7-%D8%AF%D8%B1-comfyui)
 * **فایل استارتر ComfyUI برای گرافیک ۸ گیگ:** [`workflows/shotcraft-8gb-qwen-keyframe-starter.json`](./workflows/shotcraft-8gb-qwen-keyframe-starter.json)
 * **مخزن Hugging Face:** [mahzyar/shotcraft-persian-comfyui-filmmaking-guide](https://huggingface.co/datasets/mahzyar/shotcraft-persian-comfyui-filmmaking-guide)
 
-← **[مشاهده سرفصل‌ها و ثبت‌نام در دوره SHOTCRAFT](https://academy.parudux.ir/course/shotcraft-ai-filmmaking)**
+← **[مشاهده سرفصل ۱۰ فصل (۴۷ جلسه · ۴ ساعت و ۵۳ دقیقه) و ثبت‌نام در دوره SHOTCRAFT (پلیر اختصاصی ویندوز — ۶٬۱۰۰٬۰۰۰ تومان)](https://academy.parudux.ir/course/shotcraft-ai-filmmaking)**
