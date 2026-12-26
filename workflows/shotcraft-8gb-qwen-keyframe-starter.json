@@ -1,0 +1,104 @@
+{
+  "_meta": {
+    "title": "SHOTCRAFT Starter Blueprint — 8GB VRAM Local Keyframe + I2V Pipeline (Conceptual Template)",
+    "author": "Mahziar Mousavi — Parudux Cinema Academy (academy.parudux.ir)",
+    "course_url": "https://academy.parudux.ir/course/shotcraft-ai-filmmaking",
+    "target_hardware": "NVIDIA RTX 8GB+ VRAM (32GB System RAM recommended)",
+    "notes": "Clean conceptual ComfyUI node blueprint illustrating GGUF Q4_K_M low-VRAM loading, 6-layer optical prompt conditioning, tiled VAE decode, and keyframe export for local Image-to-Video (MiniMax H3 Local / Wan 2.2). Replace model filenames with your locally downloaded GGUF/FP8 checkpoints inside ComfyUI/models/."
+  },
+  "last_node_id": 8,
+  "last_link_id": 7,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "UnetLoaderGGUF",
+      "pos": [40, 80],
+      "size": [320, 82],
+      "title": "01. Load Quantized Image Model (8GB VRAM GGUF Q4_K_M)",
+      "widgets_values": ["qwen-image-Q4_K_M.gguf"]
+    },
+    {
+      "id": 2,
+      "type": "CLIPLoader",
+      "pos": [40, 210],
+      "size": [320, 106],
+      "title": "02. Load Multimodal Text Encoder (CPU Offload Ready)",
+      "widgets_values": ["qwen_2.5_vl_7b_fp8_scaled.safetensors", "qwen_image", "cpu"]
+    },
+    {
+      "id": 3,
+      "type": "VAELoader",
+      "pos": [40, 360],
+      "size": [320, 58],
+      "title": "03. Load Matching VAE",
+      "widgets_values": ["qwen_image_vae.safetensors"]
+    },
+    {
+      "id": 4,
+      "type": "CLIPTextEncode",
+      "pos": [420, 80],
+      "size": [420, 190],
+      "title": "04. 6-Layer Optical Cinema Prompt (SHOTCRAFT Formula)",
+      "inputs": [{"name": "clip", "type": "CLIP", "link": 2}],
+      "outputs": [{"name": "CONDITIONING", "type": "CONDITIONING", "links": [4]}],
+      "widgets_values": [
+        "Close-up portrait of a 42-year-old film director in a dark charcoal wool coat inside a dimly lit studio at dusk. Shot on 85mm cinema prime lens at f/1.8, shallow depth of field. Warm tungsten 45-degree Rembrandt key light from camera-left with natural shadow falloff, subtle cool cyan rim light on shoulder. Natural unretouched skin texture, subtle 35mm film grain."
+      ]
+    },
+    {
+      "id": 5,
+      "type": "EmptySD3LatentImage",
+      "pos": [420, 310],
+      "size": [320, 106],
+      "title": "05. Cinema Aspect Ratio 16:9 Keyframe (1280x720)",
+      "outputs": [{"name": "LATENT", "type": "LATENT", "links": [5]}],
+      "widgets_values": [1280, 720, 1]
+    },
+    {
+      "id": 6,
+      "type": "KSampler",
+      "pos": [900, 80],
+      "size": [315, 262],
+      "title": "06. Flow-Matching Sampler (Consistent Seed)",
+      "inputs": [
+        {"name": "model", "type": "MODEL", "link": 1},
+        {"name": "positive", "type": "CONDITIONING", "link": 4},
+        {"name": "latent_image", "type": "LATENT", "link": 5}
+      ],
+      "outputs": [{"name": "LATENT", "type": "LATENT", "links": [6]}],
+      "widgets_values": [42051405, "fixed", 24, 3.5, "euler", "simple", 1.0]
+    },
+    {
+      "id": 7,
+      "type": "VAEDecodeTiled",
+      "pos": [1260, 80],
+      "size": [260, 120],
+      "title": "07. Tiled VAE Decode (Prevents 8GB OOM)",
+      "inputs": [
+        {"name": "samples", "type": "LATENT", "link": 6},
+        {"name": "vae", "type": "VAE", "link": 3}
+      ],
+      "outputs": [{"name": "IMAGE", "type": "IMAGE", "links": [7]}],
+      "widgets_values": [512, 64]
+    },
+    {
+      "id": 8,
+      "type": "SaveImage",
+      "pos": [1560, 80],
+      "size": [320, 270],
+      "title": "08. Export Clean Keyframe for MiniMax H3 / Wan I2V",
+      "inputs": [{"name": "images", "type": "IMAGE", "link": 7}],
+      "widgets_values": ["SHOTCRAFT_Keyframe_01"]
+    }
+  ],
+  "links": [
+    [1, 1, 0, 6, 0, "MODEL"],
+    [2, 2, 0, 4, 0, "CLIP"],
+    [3, 3, 0, 7, 1, "VAE"],
+    [4, 4, 0, 6, 1, "CONDITIONING"],
+    [5, 5, 0, 6, 2, "LATENT"],
+    [6, 6, 0, 7, 0, "LATENT"],
+    [7, 7, 0, 8, 0, "IMAGE"]
+  ],
+  "version": 0.4
+}
